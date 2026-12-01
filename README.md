@@ -1,188 +1,409 @@
-# AI Timetable Agent
+# 🚀 NEP 2020 – Multidisciplinary AI Timetable Solver
 
-A final-year CSE project that uses a **single AI agent** powered by **OR-Tools CP-SAT** to automatically generate optimized, conflict-free academic timetables from user-defined constraints.
+### 🧠 Intelligent Academic Scheduling Powered by AI & Constraint Optimization
+
+
+  **Reimagining University Timetable Management Through Artificial Intelligence**
+
+  An intelligent academic scheduling platform designed to automate complex university timetables, optimize institutional resources, and support multidisciplinary education.
 
 ---
 
-## Problem Statement
+## 🌟 Project Overview
 
-Manual timetable scheduling in academic institutions is time-consuming, error-prone, and difficult to optimize across multiple constraints (teacher availability, room capacities, session frequencies). This project automates that process using constraint programming.
+The **NEP 2020 – Multidisciplinary AI Timetable Solver** is an intelligent academic scheduling platform developed to simplify and automate the complex process of university timetable generation.
+
+Traditional timetable preparation involves several challenges, including faculty availability, classroom allocation, subject requirements, laboratory scheduling, and overlapping academic sessions.
+
+This project addresses these challenges through an AI-powered scheduling agent integrated with the **Google OR-Tools CP-SAT optimization engine**.
+
+The system analyzes academic requirements, processes natural-language scheduling instructions, validates constraints, and generates optimized academic timetables.
+
+Designed with the multidisciplinary vision of the National Education Policy (NEP) 2020 in mind, the platform provides a foundation for flexible academic scheduling and future interdisciplinary course integration.
+
+### 🎯 Our Vision
+
+To transform traditional academic scheduling into an intelligent, automated, and resource-efficient process using AI and optimization technology.
 
 ---
 
-## Solution Approach
+## ✨ Key Features
 
-A single-level AI agent orchestrates the entire pipeline:
+### 🤖 1. AI-Powered Scheduling Agent
+- Intelligent timetable generation workflow.
+- Natural-language constraint input.
+- Automatic constraint parsing using regex and keyword matching.
+- Automated scheduling analysis.
+- Timetable modification and regeneration.
+- Scheduling process logs and status tracking.
 
+### ⚡ 2. Advanced Optimization Engine
+- Google OR-Tools CP-SAT constraint programming.
+- Teacher availability validation.
+- Classroom availability validation.
+- Subject session requirement management.
+- Laboratory scheduling with consecutive time slots.
+- Hard and soft scheduling constraints.
+- Optimized academic resource allocation.
+
+### 📅 3. Smart Timetable Management
+- Automatic weekly timetable generation.
+- Multiple division support.
+- Subject and faculty assignment.
+- Classroom and laboratory allocation.
+- Saved timetable management.
+- Timetable visualization.
+
+### 🔍 4. Intelligent Conflict Detection
+- Teacher scheduling conflict detection.
+- Classroom allocation conflict detection.
+- Availability validation.
+- Session requirement validation.
+- Automated conflict reports.
+
+### 📊 5. Academic Management Dashboard
+- Teacher management.
+- Subject management.
+- Classroom management.
+- Class and division management.
+- Teacher availability management.
+- Classroom availability management.
+- Academic requirement configuration.
+
+### 📁 6. Export & Reporting
+- PDF timetable export.
+- Excel timetable export.
+- Conflict reports.
+- Timetable generation history.
+- Optimization score reporting.
+
+### 🔐 7. Authentication & Security
+- JWT-based authentication.
+- Secure password hashing.
+- Protected application routes.
+- User registration and login.
+
+---
+
+## 🧠 AI Scheduling Workflow
+
+The system uses a single AI scheduling agent to coordinate the complete timetable generation process.
+
+```text
+             USER INPUT
+                  |
+                  v
+          INPUT ANALYSIS
+                  |
+                  v
+       NATURAL LANGUAGE PARSING
+                  |
+                  v
+        CONSTRAINT VALIDATION
+                  |
+          +-------+-------+
+          |               |
+          v               v
+     TEACHER           CLASSROOM
+    AVAILABILITY      AVAILABILITY
+          |               |
+          +-------+-------+
+                  |
+                  v
+       GOOGLE OR-TOOLS CP-SAT
+          OPTIMIZATION ENGINE
+                  |
+                  v
+        TIMETABLE GENERATION
+                  |
+                  v
+       POST-GENERATION VALIDATION
+                  |
+          +-------+-------+
+          |               |
+          v               v
+       VALID           CONFLICT
+     TIMETABLE        DETECTION
+          |
+          v
+       MYSQL DATABASE
+          |
+          v
+       REACT DASHBOARD
+          |
+          v
+       PDF / EXCEL EXPORT
 ```
-User Input (constraints)
-        │
-        ▼
-┌───────────────────────────────────────┐
-│           AI Timetable Agent          │
-│                                       │
-│  1. Input Analysis                    │
-│  2. NL Constraint Parsing (regex/NLP) │
-│  3. Hard Constraint Validation        │
-│  4. Teacher Availability Check        │
-│  5. Classroom Availability Check      │
-│  6. OR-Tools CP-SAT Optimization      │
-│  7. Post-generation Conflict Check    │
-│  8. Retry if hard conflicts found     │
-│  9. Format & Return Response          │
-└───────────────────────────────────────┘
-        │
-        ▼
-  Structured Timetable (saved to MySQL)
-        │
-        ▼
-  React Frontend Display
+
+### How It Works
+
+1. **Input Analysis:** Collects academic scheduling requirements.
+2. **Natural Language Parsing:** Extracts scheduling instructions using regex and keyword matching.
+3. **Constraint Validation:** Validates academic and scheduling requirements.
+4. **Availability Analysis:** Checks faculty and classroom availability.
+5. **AI Optimization:** Uses Google OR-Tools CP-SAT to generate timetable assignments.
+6. **Conflict Detection:** Validates the generated timetable against scheduling constraints.
+7. **Timetable Storage:** Saves generated timetables and agent execution logs in MySQL.
+8. **Visualization:** Displays the generated timetable through the React frontend.
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a modular full-stack architecture.
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | React.js | User interface and dashboard |
+| API Layer | Flask REST API | Backend communication |
+| AI Agent | Python | Scheduling workflow |
+| NLP Processing | Regex and keyword matching | Constraint extraction |
+| Optimization | Google OR-Tools CP-SAT | Timetable optimization |
+| Database | MySQL 8 | Academic data storage |
+| Authentication | JWT | User authentication |
+| Reporting | ReportLab, OpenPyXL | PDF and Excel exports |
+
+---
+
+## 🛠️ Technology Stack
+
+**Frontend**
+- React.js 18
+- JavaScript
+- React Router
+- Axios
+- Lucide React
+- CSS
+
+**Backend**
+- Python 3.10+
+- Flask 3
+- Flask REST API
+- Flask-CORS
+- Flask-JWT-Extended
+
+**Artificial Intelligence & Optimization**
+- Google OR-Tools
+- CP-SAT Constraint Programming
+- Python Regex
+- Rule-based Natural Language Processing
+
+**Database**
+- MySQL 8
+- MySQL Connector
+
+**Reporting**
+- ReportLab
+- OpenPyXL
+
+---
+
+## 📂 Project Structure
+
+```text
+NEP-2020-AI-Timetable-Solver/
+│
+├── backend/
+│   ├── agent/
+│   │   ├── __init__.py
+│   │   ├── constraint_parser.py
+│   │   ├── optimizer.py
+│   │   ├── timetable_agent.py
+│   │   └── validator.py
+│   │
+│   ├── models/
+│   │   ├── classroom.py
+│   │   ├── division.py
+│   │   ├── subject.py
+│   │   ├── teacher.py
+│   │   └── timetable.py
+│   │
+│   ├── routes/
+│   │   ├── agent_routes.py
+│   │   ├── auth_routes.py
+│   │   ├── classroom_routes.py
+│   │   ├── division_routes.py
+│   │   ├── subject_routes.py
+│   │   ├── teacher_routes.py
+│   │   └── timetable_routes.py
+│   │
+│   ├── utils/
+│   │   └── database.py
+│   │
+│   ├── app.py
+│   ├── config.py
+│   └── requirements.txt
+│
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── index.jsx
+│   │
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Features
-
-- ✅ OR-Tools CP-SAT constraint programming solver
-- ✅ Hard constraints: teacher/classroom conflicts, availability, session counts, lab rooms
-- ✅ Soft constraints: session spread across days, no back-to-back teaching
-- ✅ Natural language constraint input (regex/keyword-based, no paid APIs)
-- ✅ JWT authentication
-- ✅ CRUD for teachers, subjects, classrooms, classes, divisions
-- ✅ Availability grid editor (teacher & classroom)
-- ✅ Subject-teacher-division requirement mapping
-- ✅ Export to PDF and Excel
-- ✅ Conflict report
-- ✅ NL-driven timetable modification and regeneration
-
----
-
-## Tech Stack
-
-| Layer     | Technology                          |
-|-----------|-------------------------------------|
-| Frontend  | React 18, React Router v6, Axios    |
-| Backend   | Python Flask 3, Flask-JWT-Extended  |
-| Database  | MySQL 8                             |
-| Solver    | Google OR-Tools CP-SAT (ortools)    |
-| Export    | ReportLab (PDF), openpyxl (Excel)   |
-
----
-
-## Database Schema
-
-| Table                  | Description                              |
-|------------------------|------------------------------------------|
-| `users`                | Authentication                           |
-| `teachers`             | Teacher records                          |
-| `subjects`             | Subject catalog                          |
-| `classes`              | Academic classes (e.g. TY CSE)          |
-| `divisions`            | Divisions within a class (A, B)          |
-| `classrooms`           | Room/lab inventory                       |
-| `teacher_availability` | Per-teacher slot availability (day×slot) |
-| `classroom_availability`| Per-room slot availability              |
-| `subject_requirements` | Maps subject+teacher to division+count   |
-| `timetable`            | Generated timetable header               |
-| `timetable_entries`    | Normalized timetable rows (no JSON)      |
-| `generation_logs`      | Agent step audit trail                   |
-
----
-
-## Installation
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
-- Python 3.10+
-- Node.js 18+
+Install the following before running the application:
+
+- Python 3.10 or above
+- Node.js 18 or above
 - MySQL 8
+- Git
+- VS Code (recommended)
 
-### 1. MySQL Setup
+### Step 1: Clone the Repository
 
-```sql
+```bash
+git clone https://github.com/Aswini-ox/NEP-2020-AI-Timetable-Solver.git
+
+cd NEP-2020-AI-Timetable-Solver
+```
+
+### Step 2: Configure the MySQL Database
+
+Start your MySQL server.
+
+Create the database and tables using:
+
+```bash
 mysql -u root -p < database/schema.sql
+```
+
+Insert the sample data:
+
+```bash
 mysql -u root -p ai_timetable_agent < database/seed.sql
 ```
 
-### 2. Backend Setup
+### Step 3: Configure the Backend
+
+Navigate to the backend folder:
 
 ```bash
 cd backend
-cp .env.example .env
-# Edit .env with your MySQL credentials
+```
 
+Create a Python virtual environment:
+
+```bash
 python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
+```
 
+Activate the environment.
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Frontend Setup
+Configure your database credentials through environment variables or your local environment configuration.
+
+Example:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ai_timetable_agent
+```
+
+Start the backend:
+
+```bash
+python app.py
+```
+
+Backend URL:
+
+`http://localhost:5000`
+
+### Step 4: Configure the Frontend
+
+Open a new terminal:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
----
+Start the React application:
 
-## How to Run
-
-**Terminal 1 – Backend:**
 ```bash
-cd backend
-# (activate venv)
-python app.py
-# Runs on http://localhost:5000
-```
-
-**Terminal 2 – Frontend:**
-```bash
-cd frontend
 npm start
-# Runs on http://localhost:3000
 ```
 
-Open `http://localhost:3000` and login with:
-- **Username:** `admin`
-- **Password:** `admin123`
+Frontend URL:
+
+`http://localhost:3000`
 
 ---
 
-## API Documentation
+## 🔌 API Endpoints
 
-| Method | Endpoint                              | Description                  |
-|--------|---------------------------------------|------------------------------|
-| POST   | `/api/auth/login`                     | Login, get JWT               |
-| POST   | `/api/auth/register`                  | Register new user            |
-| GET    | `/api/teachers/`                      | List teachers                |
-| POST   | `/api/teachers/`                      | Create teacher               |
-| PUT    | `/api/teachers/:id`                   | Update teacher               |
-| DELETE | `/api/teachers/:id`                   | Delete teacher               |
-| GET    | `/api/teachers/:id/availability`      | Get availability grid        |
-| PUT    | `/api/teachers/:id/availability`      | Set availability grid        |
-| GET    | `/api/subjects/`                      | List subjects                |
-| GET    | `/api/classrooms/`                    | List classrooms              |
-| GET    | `/api/divisions/classes`              | List classes                 |
-| GET    | `/api/divisions/`                     | List divisions               |
-| GET    | `/api/divisions/:id/requirements`     | Get requirements for division|
-| POST   | `/api/divisions/:id/requirements`     | Set requirement              |
-| POST   | `/api/agent/generate`                 | **Run AI agent, generate TT**|
-| POST   | `/api/agent/analyze`                  | Analyze NL input only        |
-| GET    | `/api/timetables/`                    | List timetables              |
-| GET    | `/api/timetables/:id`                 | Get timetable + entries      |
-| GET    | `/api/timetables/:id/export/pdf`      | Download PDF                 |
-| GET    | `/api/timetables/:id/export/excel`    | Download Excel               |
-| DELETE | `/api/timetables/:id`                 | Delete timetable             |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/login` | User login |
+| POST | `/api/auth/register` | User registration |
+| GET | `/api/teachers/` | Retrieve teachers |
+| POST | `/api/teachers/` | Add teacher |
+| GET | `/api/subjects/` | Retrieve subjects |
+| GET | `/api/classrooms/` | Retrieve classrooms |
+| GET | `/api/divisions/` | Retrieve divisions |
+| GET | `/api/divisions/classes` | Retrieve classes |
+| POST | `/api/agent/analyze` | Analyze natural-language constraints |
+| POST | `/api/agent/generate` | Generate optimized timetable |
+| GET | `/api/timetables/` | Retrieve saved timetables |
+| GET | `/api/timetables/:id` | Retrieve timetable details |
+| GET | `/api/timetables/:id/export/pdf` | Export timetable as PDF |
+| GET | `/api/timetables/:id/export/excel` | Export timetable as Excel |
+| GET | `/api/health` | Check backend status |
 
 ---
 
-## Agent Generate – Example Request
+## 🧪 Example AI Scheduling Request
+
+The scheduling agent accepts natural-language instructions.
+
+Example:
 
 ```json
-POST /api/agent/generate
 {
   "class_id": 1,
   "division_ids": [1, 2],
@@ -192,60 +413,101 @@ POST /api/agent/generate
 }
 ```
 
-## Agent Generate – Example Response
-
-```json
-{
-  "status": "success",
-  "message": "Timetable generated successfully",
-  "optimization_score": 94.5,
-  "conflicts": [],
-  "timetable_id": 3,
-  "agent_steps": [
-    { "step": "Input Analysis",          "status": "success", "message": "Received 12 requirements…" },
-    { "step": "Natural Language Parsing","status": "success", "message": "Identified 2 constraint(s)…" },
-    { "step": "CP-SAT Optimization",     "status": "success", "message": "Solver completed. 30 assignments." }
-  ],
-  "divisions": [
-    {
-      "division_id": 1,
-      "division_name": "A",
-      "timetable": [
-        {
-          "day": "Monday",
-          "time_slot": "10:00-12:00",
-          "subject": "Database Management Systems",
-          "teacher": "Prof. Sharma",
-          "classroom": "Room 101"
-        }
-      ]
-    }
-  ]
-}
-```
+The system analyzes the instructions, applies the recognized scheduling constraints and runs the optimization engine.
 
 ---
 
-## Schedule Structure
+## 📅 Academic Scheduling Structure
 
-| Period | Time              | Type        |
-|--------|-------------------|-------------|
-| 1      | 10:00 AM – 12:00 PM | Teachable |
-| –      | 12:00 PM – 12:40 PM | **BREAK** |
-| 2      | 12:40 PM – 2:40 PM  | Teachable |
-| –      | 2:40 PM – 2:50 PM   | **BREAK** |
-| 3      | 2:50 PM – 4:50 PM   | Teachable |
+The current scheduling configuration supports five academic days and six one-hour teaching slots per day.
+
+| Period | Time |
+|---|---|
+| Period 1 | 10:00 AM – 11:00 AM |
+| Period 2 | 11:00 AM – 12:00 PM |
+| Break | 12:00 PM – 12:40 PM |
+| Period 3 | 12:40 PM – 1:40 PM |
+| Period 4 | 1:40 PM – 2:40 PM |
+| Break | 2:40 PM – 2:50 PM |
+| Period 5 | 2:50 PM – 3:50 PM |
+| Period 6 | 3:50 PM – 4:50 PM |
+
+Laboratory sessions occupy two consecutive teaching slots.
 
 ---
 
-## Future Scope
+## 🎓 NEP 2020 Alignment
 
-- Multi-semester timetable generation
-- Elective subject handling
-- Faculty load balancing reports
-- Email notifications for schedule changes
-- Mobile-responsive PWA
-- Google Calendar integration
-- Historical analytics and conflict trends
-#   N E P - 2 0 2 0 - A I - T i m e t a b l e - S o l v e r  
- 
+The project is designed to support the multidisciplinary and flexible academic scheduling vision associated with the National Education Policy 2020.
+
+Potential academic applications include:
+
+- Multidisciplinary course combinations.
+- Interdepartmental subject coordination.
+- Flexible elective scheduling.
+- Faculty and classroom resource optimization.
+- Academic timetable management across divisions.
+- Future credit-based course scheduling support.
+
+The current implementation provides the timetable optimization foundation. Advanced elective and credit-based scheduling capabilities are planned enhancements.
+
+---
+
+## 🚀 Future Enhancements
+
+We aim to extend the platform with more advanced intelligent scheduling capabilities.
+
+- 🧠 LLM-powered natural-language scheduling assistant.
+- 🎓 Multidisciplinary elective recommendation engine.
+- 🔬 Flexible credit-based academic scheduling.
+- ⚡ Genetic algorithm-based alternative timetable generation.
+- 📊 Predictive classroom utilization analytics.
+- 🔍 Explainable AI scheduling recommendations.
+- 🌐 Cloud-based deployment.
+- 📱 Mobile-responsive application.
+- 📅 Google Calendar integration.
+- 🔔 Automated academic schedule notifications.
+
+---
+
+## 🎯 Project Information
+
+| Category | Details |
+|---|---|
+| Project ID | PS-025 |
+| Project Title | NEP 2020 Multidisciplinary AI Timetable Solver |
+| Domain | Artificial Intelligence |
+| Project Type | Full-Stack AI Application |
+| Frontend | React.js |
+| Backend | Python Flask |
+| Database | MySQL |
+| Optimization Engine | Google OR-Tools CP-SAT |
+| Academic Focus | Multidisciplinary Scheduling |
+
+---
+
+## 👩‍💻 Developer
+
+**Aswini R I**
+
+Computer Science and Engineering Student
+
+Interests: Artificial Intelligence, Full-Stack Development, Cloud Computing and Intelligent Automation.
+
+GitHub: [@Aswini-ox](https://github.com/Aswini-ox)
+
+**Project Repository:**
+
+[NEP-2020-AI-Timetable-Solver](https://github.com/Aswini-ox/NEP-2020-AI-Timetable-Solver)
+
+---
+
+## ⭐ Support the Project
+
+If you find this project useful and interesting, please consider giving it a ⭐ on GitHub!
+
+Your support motivates us to continue improving intelligent academic scheduling solutions.
+
+**Built with ❤️ using Artificial Intelligence, Constraint Optimization, and Full-Stack Development.**
+
+### Smart Scheduling. Better Education. A Future Powered by AI. 🚀
